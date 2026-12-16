@@ -1,0 +1,254 @@
+.header {
+    position: fixed;
+    transform: translateY(0);
+    width: 100%;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    transition: all ease .5s;
+    z-index: 999;
+    color: #fff;
+    background: rgba(0,0,0,.25);
+}
+.header.active{
+    backdrop-filter: blur(3.5px);
+}
+.header .mainContainer,
+.header .left-block{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+.header .logo,
+.header .logo a{
+    height: 50px;
+    display: flex;
+    outline: 0;
+}
+.header .logo img{
+    object-fit: scale-down;
+}
+.header .left-block .navbar{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+}
+.header .left-block .navbar a.active{
+    color: #e50914;
+    font-weight: 600;
+}
+.watchlistNavLink{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.watchlistBadge{
+    background-color: #e50914;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    line-height: 16px;
+}
+
+/* Search */
+
+.header .searchBlock{
+    cursor: pointer;
+}
+.header .right-block{
+    position: relative;
+}
+.header .searchBox{
+    position: absolute;
+    bottom: -74px;
+    right: 0;
+    border-radius: 5px;
+    animation: slideUp 0.4s ;
+    box-shadow: 1px 1px 10px rgb(4 21 45 / 32%);
+}
+.searchBox input[type='text']{
+    height: 50px;
+    padding:0 20px;
+    width: 400px;
+    outline: 0;
+    border-radius: 5px;
+    border: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #d4d4d4;
+    background-color: #16335c;
+}
+.searchBox input::placeholder{
+    color: #a0a0a0;
+}
+.searchBlock svg{
+    font-size: 20px;
+}
+.submitBtn{
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgb(229 9 20 / 75%);
+    color: #fff;
+    border: 0;
+    width: 100px;
+    height: 50px;
+    border-radius: 0 5px 5px 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+.submitBtn:hover{
+    opacity: 0.8;
+    transition: all 0.4s ease-in-out;
+}
+.searchSuggestions{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background-color: #0b2242;
+    border: 1px solid #28538f;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    z-index: 1000;
+}
+.suggestionStatus{
+    padding: 14px 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+}
+.suggestionItem{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(40, 83, 143, 0.4);
+}
+.suggestionItem:last-child{
+    border-bottom: 0;
+}
+.suggestionItem:hover{
+    background-color: #16335c;
+}
+.suggestionItem img,
+.suggestionThumbFallback{
+    width: 40px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background-color: #1d4277;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+.suggestionTitle{
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+.suggestionMeta{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+}
+.suggestionType{
+    background-color: #e50914;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+.suggestionHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+}
+.suggestionHeader button{
+    background: none;
+    border: 0;
+    color: #e50914;
+    cursor: pointer;
+    font-size: 12px;
+}
+.recentTags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 14px 14px;
+}
+.recentTag{
+    background-color: #16335c;
+    color: #fff;
+    border: 1px solid #28538f;
+    border-radius: 14px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.recentTag:hover{
+    border-color: #e50914;
+}
+
+@keyframes slideUp {
+    from{
+    transform: translateY(30px);
+    }to{
+     transform: translateY(0);
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width:1024px) {
+    .header .logo, .header .logo a {
+        height: 30px;
+    }
+}
+
+@media (max-width:767px){
+    .header .left-block{
+        gap: 16px;
+    }
+    .header .left-block .navbar{
+        gap: 12px;
+        font-size: 13px;
+    }
+    .searchBox input[type='text']{
+        height: 45px;
+        padding: 0 15px;
+        width: 300px;
+        font-size: 14px;
+    }
+    .submitBtn {
+        width: 80px;
+        height: 45px;
+        font-size: 14px;
+    }  
+    .header .searchBox {
+        bottom: -59px;
+    }  
+    .searchBlock svg {
+        font-size: 18px;
+    }
+}
+

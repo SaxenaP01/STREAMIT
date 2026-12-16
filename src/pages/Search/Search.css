@@ -1,0 +1,73 @@
+
+.searchHeaderRow{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.searchHeaderRow .mainTitle{
+    margin-bottom: 0;
+}
+.searchFilterTabs{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.searchTab{
+    background-color: #16335c;
+    color: #fff;
+    border: 1px solid #28538f;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.searchTab.active{
+    background-color: #e50914;
+    border-color: #e50914;
+}
+.searchList{
+    padding-bottom: 30px;
+}
+
+.notFound{
+    height: 100vh;
+    text-align: center;
+}
+.notFound svg{
+    width: 400px;
+    height: 400px;
+    margin-bottom: 50px;
+    margin-top: 50px;
+}
+.notFound svg path{
+    fill: #e50914;
+    opacity: 0.5
+}
+
+@media (max-width:1024px){
+    .notFound svg {
+        width: 250px;
+        height: 250px;
+        margin-bottom: 50px;
+        margin-top: 50px;
+    }
+    .notFound .sliderTitle,.notFound .mainTitle {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+}
+@media (max-width:576px){
+    .notFound svg {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 50px;
+        margin-top: 50px;
+    }
+    .notFound .sliderTitle,.notFound .mainTitle {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+}

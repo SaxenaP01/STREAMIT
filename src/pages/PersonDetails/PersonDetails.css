@@ -1,0 +1,81 @@
+.personDetailsPage {
+  padding-top: 120px;
+}
+
+.personProfileWrap {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 60px;
+}
+
+.personPhoto {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.personPhoto img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.personPhoto .dummyImg {
+  width: 300px;
+  height: 450px;
+  border-radius: 16px;
+}
+
+.personBioBlock h1 {
+  font-size: 34px;
+  line-height: 42px;
+  margin-bottom: 16px;
+}
+
+.personMetaList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+}
+
+.personMetaList strong {
+  color: #fff;
+}
+
+.personBio h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.personBio p {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 26px;
+  white-space: pre-line;
+}
+
+.bioToggleBtn {
+  margin-top: 10px;
+  background: none;
+  border: 0;
+  color: #ff6b72;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .personDetailsPage {
+    padding-top: 90px;
+  }
+  .personProfileWrap {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .personPhoto {
+    width: 220px;
+    margin: 0 auto;
+  }
+}

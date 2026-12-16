@@ -1,0 +1,64 @@
+.freeMoviesHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.freeMoviesHeader .mainTitle {
+  margin-bottom: 6px;
+}
+
+.freeSubtitle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+}
+
+.freeSearchForm {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.freeSearchForm input {
+  height: 42px;
+  min-width: 260px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #28538f;
+  background-color: #16335c;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.freeSearchForm button,
+.loadMoreBtn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 6px;
+  border: 0;
+  background-color: #e50914;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.freeSearchForm .clearBtn {
+  background-color: #1d4277;
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 60px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(255, 255, 255, 0.7);
+}

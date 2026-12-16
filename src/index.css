@@ -1,0 +1,92 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html{
+  scroll-behavior: smooth;
+}
+body{
+  font-size: 16px;
+  line-height: 24px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  background-color: #04152d;
+  color: #ffffff;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family: 'Roboto', sans-serif;
+}
+a{
+  text-decoration: none;
+  color: inherit;
+}
+img{
+  width: 100%;
+  height: 100%;
+}
+.mainContainer{
+    width: 100%;
+    max-width: 1690px;
+    padding: 0 20px;
+    margin: 0 auto;
+}
+.smallContainer{
+  width: 100%;
+  max-width: 1195px;
+  padding: 0 20px;
+  margin: auto;
+}
+.apiAuthBanner{
+  position: fixed;
+  top: 75px;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  background-color: #9b111e;
+  color: #fff;
+  padding: 10px 0;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.apiAuthBannerInner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.apiAuthBanner code{
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.apiAuthBanner button{
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+
+
+@media (max-width:1024px) {
+  body{
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+@media (max-width:767px) {
+  body{
+    font-size: 14px;
+    line-height: 23px;
+  }
+}
+

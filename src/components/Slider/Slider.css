@@ -1,0 +1,112 @@
+
+.sliderContainer{
+    margin-bottom: 80px !important;
+}
+.sliderHeaderRow{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.sliderHeaderRow .sliderTitle{
+    margin-bottom: 0;
+}
+.switchTabs{
+    display: flex;
+    background-color: #16335c;
+    border-radius: 20px;
+    padding: 3px;
+    gap: 4px;
+}
+.switchTab{
+    border: 0;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 6px 16px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.switchTab.active{
+    background-color: #e50914;
+    color: #fff;
+}
+.sectionActionBtn{
+    background-color: #16335c;
+    color: #fff;
+    border: 1px solid #28538f;
+    padding: 6px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.sectionActionBtn:hover{
+    border-color: #e50914;
+}
+.slick-track {
+    display: flex !important;
+    gap: 30px;
+    margin-left: -10px !important;
+}
+.sliderTitle,
+.mainTitle{
+    font-size: 25px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 40px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.5px #fff;
+    color: transparent;
+    text-shadow: 2px 2px 20px #e50914;
+    margin-left:15px
+}
+.mainTitle{
+    margin-left: 0;
+}
+.slick-slider .slick-prev,
+.slick-slider .slick-next{
+    top:calc(50% - 50px)
+}
+.slick-slider .slick-prev{
+    left: 0;
+    z-index: 99;
+}
+.slick-slider .slick-next{
+    right: 0;
+}
+
+@media (max-width:1024px) {
+    .sliderContainer{
+        margin-bottom: 60px !important;
+    }
+}
+@media (max-width:767px) {
+    .slick-track {
+        gap: 20px;
+    }
+    .movieCard .circleRating {
+        width: 40px !important;
+        height: 40px !important;
+        bottom: 55px !important;
+    }
+    .movieCard .imageBlock{
+        margin-bottom: 12px !important;
+    }
+    .sliderContainer {
+        margin-bottom: 40px !important;
+    }
+    .sliderTitle, .mainTitle {
+        font-size: 20px;
+        line-height: 30px;
+        margin-bottom: 15px;
+        margin-left: 10px;
+    }
+}
+

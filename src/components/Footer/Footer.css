@@ -1,0 +1,63 @@
+.footer{
+    background-color: #051c3d;
+    padding: 15px 0;
+    margin-top: 50px;
+}
+.footer .mainContainer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    line-height: 0;
+}
+.footer .leftBlock img{
+    max-width: 200px;
+    cursor: pointer;
+}
+
+/* Back-to-top */
+
+.backToTop{
+    position: fixed;
+    bottom: 85px;
+    right: 35px;
+    width: 50px;
+    height: 50px;
+    line-height: 60px;
+    background-color: rgb(229, 9, 20,0.9);
+    cursor: pointer;
+    border-radius: 50%;
+    text-align: center;
+}
+.backToTop svg{
+    font-size: 20px;
+}
+.backToTop:hover{
+    background-color: rgb(229, 9, 20,0.7);
+    transition: all 0.4s ease-in-out;
+}
+.backToTop.active{
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width:1024px){
+    .footer .leftBlock img {
+        height: 30px;
+    }
+}
+
+@media (max-width:767px) {
+    .footer .leftBlock img {
+        max-width: 108px;
+    }
+    .backToTop{
+        width: 40px;
+        height: 40px;
+        line-height: 50px;
+    }
+    .backToTop svg {
+        font-size: 20px;
+    }
+}
