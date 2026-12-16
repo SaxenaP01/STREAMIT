@@ -49,11 +49,17 @@ const homeSlice = createSlice({
       const normalized = normalizeItem(action.payload)
       if (!normalized.id) return
       const exists = state.watchlist.some(
-        (entry) => entry.id === normalized.id && entry.media_type === normalized.media_type
+        (entry) =>
+          String(entry.id) === String(normalized.id) &&
+          entry.media_type === normalized.media_type
       )
       state.watchlist = exists
         ? state.watchlist.filter(
-            (entry) => !(entry.id === normalized.id && entry.media_type === normalized.media_type)
+            (entry) =>
+              !(
+                String(entry.id) === String(normalized.id) &&
+                entry.media_type === normalized.media_type
+              )
           )
         : [normalized, ...state.watchlist]
       writeStorage(WATCHLIST_KEY, state.watchlist)
@@ -62,7 +68,11 @@ const homeSlice = createSlice({
       const normalized = normalizeItem(action.payload)
       if (!normalized.id) return
       const filtered = state.recentlyViewed.filter(
-        (entry) => !(entry.id === normalized.id && entry.media_type === normalized.media_type)
+        (entry) =>
+          !(
+            String(entry.id) === String(normalized.id) &&
+            entry.media_type === normalized.media_type
+          )
       )
       state.recentlyViewed = [normalized, ...filtered].slice(0, 15)
       writeStorage(HISTORY_KEY, state.recentlyViewed)
