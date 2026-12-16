@@ -40,6 +40,21 @@
     background: #e50914;
     color: #fff;
 }
+.movieCard .matchBadge{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(4, 21, 45, 0.85);
+    border: 1px solid rgba(56, 217, 169, 0.65);
+    color: #5cf2c2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(4px);
+}
 .movieCard .imageBlock .lazy-load-image-background{
     width: 100%;
     height: 100%;

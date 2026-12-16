@@ -37,6 +37,14 @@ const MovieCard = ({ ele }) => {
       }}
     >
       <div className="imageBlock">
+        {typeof ele?.mlMatchScore === 'number' && (
+          <span
+            className="matchBadge"
+            title={ele?.mlReason || `${ele.mlMatchScore}% ML taste match`}
+          >
+            {ele.mlMatchScore}% Match
+          </span>
+        )}
         <Img
           className="cardImg"
           src={ImagebaseUrl + imagePath}

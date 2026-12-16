@@ -212,3 +212,248 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+/* AI Sentiment Analysis */
+.sentimentVerdictBadge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #28538f;
+  background-color: #16335c;
+  color: #fff;
+}
+.sentimentVerdictBadge.sentiment-overwhelmingly-positive,
+.sentimentVerdictBadge.sentiment-mostly-positive {
+  border-color: rgba(92, 242, 194, 0.55);
+  color: #5cf2c2;
+  background: rgba(92, 242, 194, 0.12);
+}
+.sentimentVerdictBadge.sentiment-mixed-reception {
+  border-color: rgba(255, 193, 7, 0.55);
+  color: #ffd54f;
+  background: rgba(255, 193, 7, 0.12);
+}
+.sentimentVerdictBadge.sentiment-mostly-negative {
+  border-color: rgba(229, 9, 20, 0.65);
+  color: #ff7a80;
+  background: rgba(229, 9, 20, 0.15);
+}
+
+.sentimentSummaryCard {
+  background-color: rgba(22, 51, 92, 0.5);
+  border: 1px solid #1d4277;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sentimentStatsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sentStat.pos { color: #5cf2c2; }
+.sentStat.mix { color: #ffd54f; }
+.sentStat.neg { color: #ff7a80; }
+
+.sentimentProgressBar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: #0b2242;
+}
+.sentimentBarSeg.pos { background-color: #2ecc71; }
+.sentimentBarSeg.mix { background-color: #f1c40f; }
+.sentimentBarSeg.neg { background-color: #e50914; }
+
+.sentimentThemesRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sentimentThemesLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-right: 4px;
+}
+.themeChip {
+  background-color: #0b2242;
+  border: 1px solid #28538f;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.themeChip.polarity-positive { border-color: rgba(92, 242, 194, 0.45); }
+.themeChip.polarity-negative { border-color: rgba(229, 9, 20, 0.55); }
+.themeChip.active {
+  background-color: #e50914;
+  border-color: #e50914;
+}
+
+.reviewBadgesGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reviewSentimentPill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.reviewSentimentPill.positive {
+  background: rgba(46, 204, 113, 0.16);
+  border: 1px solid rgba(92, 242, 194, 0.5);
+  color: #5cf2c2;
+}
+.reviewSentimentPill.mixed {
+  background: rgba(241, 196, 15, 0.16);
+  border: 1px solid rgba(255, 213, 79, 0.5);
+  color: #ffd54f;
+}
+.reviewSentimentPill.negative {
+  background: rgba(229, 9, 20, 0.16);
+  border: 1px solid rgba(255, 122, 128, 0.5);
+  color: #ff7a80;
+}
+
+/* Poster Aesthetic & Color AI */
+.aestheticMoodTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aestheticMoodTag {
+  background: rgba(92, 242, 194, 0.12);
+  border: 1px solid rgba(92, 242, 194, 0.45);
+  color: #5cf2c2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.aestheticCard {
+  background-color: rgba(22, 51, 92, 0.45);
+  border: 1px solid #1d4277;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.paletteSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.paletteHint {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.paletteSwatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.paletteSwatchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0b2242;
+  border: 1px solid #28538f;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.paletteSwatchBtn:hover {
+  border-color: #5cf2c2;
+  transform: translateY(-1px);
+}
+.swatchCircle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.swatchHex {
+  font-family: monospace;
+  font-weight: 600;
+}
+.visualMatchBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.visualMatchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 14px;
+}
+.visualMatchCard {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.visualMatchImgWrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #16335c;
+}
+.visualMatchImgWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+.visualMatchCard:hover .visualMatchImgWrap img {
+  transform: scale(1.05);
+}
+.visualMatchPct {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(4, 21, 45, 0.85);
+  border: 1px solid rgba(92, 242, 194, 0.55);
+  color: #5cf2c2;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.visualMatchTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.miniPaletteDots {
+  display: flex;
+  gap: 4px;
+}
+.miniPaletteDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}

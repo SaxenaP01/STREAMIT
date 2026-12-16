@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { BsBookmark, BsBookmarkFill } from 'react-icons/bs'
 import CircularProgress from '../../components/CircularProgress/CircularProgress'
@@ -8,12 +8,40 @@ import { ReactComponent as PlayIcon } from '../../assets/icons/playicon.svg'
 import dayjs from 'dayjs'
 import { MovieDetailsShimmer } from '../../Shimmer/Shimmer'
 import { toggleWatchlist } from '../../redux/homeSlice'
+import { computeItemMatchForUser } from '../../ml/recommender'
 
-const DetailsBanner = ({ movieDetails, video = [], omdbRatings = null, mediaType = 'movie', isLoading = false }) => {
+const DetailsBanner = ({
+  movieDetails,
+  video = [],
+  omdbRatings = null,
+  mediaType = 'movie',
+  isLoading = false,
+  ambientColors = null,
+}) => {
   const ImagebaseUrl = useSelector((store) => store.home.url)
   const watchlist = useSelector((store) => store.home.watchlist)
+  const recentlyViewed = useSelector((store) => store.home.recentlyViewed)
   const dispatch = useDispatch()
   const [openModal, setOpenModal] = useState(false)
+
+  const mlMatch = useMemo(() => {
+    if (!movieDetails?.id) return null
+    return computeItemMatchForUser(
+      { ...movieDetails, media_type: mediaType },
+      watchlist,
+      recentlyViewed
+    )
+  }, [movieDetails, mediaType, watchlist, recentlyViewed])
+
+  const ambientStyle = useMemo(() => {
+    if (!ambientColors || ambientColors.length === 0) return undefined
+    const primary = ambientColors[0]?.rgb
+    const secondary = ambientColors[1]?.rgb || primary
+    if (!primary) return undefined
+    return {
+      background: `radial-gradient(circle at 20% 28%, rgba(${primary[0]}, ${primary[1]}, ${primary[2]}, 0.32), transparent 55%), radial-gradient(circle at 80% 20%, rgba(${secondary[0]}, ${secondary[1]}, ${secondary[2]}, 0.2), transparent 50%)`,
+    }
+  }, [ambientColors])
 
   const isSaved =
     movieDetails?.id &&
@@ -24,7 +52,7 @@ const DetailsBanner = ({ movieDetails, video = [], omdbRatings = null, mediaType
   const hasPlayableVideo = (video || []).some((v) => v?.key)
 
   return (
-    <div className='detailsBanner'>
+    <div className='detailsBanner' style={ambientStyle}>
       <div className="backdrop-img">
         <span>
           {!isLoading && movieDetails?.backdrop_path && (
@@ -52,6 +80,11 @@ const DetailsBanner = ({ movieDetails, video = [], omdbRatings = null, mediaType
               </h1>
               <h2 className="sub-title">{movieDetails?.tagline}</h2>
               <div className="genres">
+                {mlMatch && (
+                  <span className="detailsMatchBadge" title={mlMatch.mlReason}>
+                    {mlMatch.mlMatchScore}% ML Match
+                  </span>
+                )}
                 {movieDetails?.genres?.map((genre) => (
                   <span key={genre.id || genre.name}>{genre?.name}</span>
                 ))}

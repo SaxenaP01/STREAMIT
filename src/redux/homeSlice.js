@@ -23,6 +23,11 @@ const writeStorage = (key, value) => {
 
 const normalizeItem = (item) => {
   const mediaType = item.media_type || (item.first_air_date || item.original_name ? 'tv' : 'movie')
+  const genreIds = Array.isArray(item.genre_ids)
+    ? item.genre_ids
+    : Array.isArray(item.genres)
+    ? item.genres.map((g) => g.id).filter(Boolean)
+    : []
   return {
     id: item.id,
     media_type: mediaType,
@@ -31,6 +36,9 @@ const normalizeItem = (item) => {
     vote_average: item.vote_average || 0,
     release_date: item.release_date || item.first_air_date || '',
     first_air_date: item.first_air_date || null,
+    genre_ids: genreIds,
+    overview: item.overview || '',
+    popularity: item.popularity || 0,
   }
 }
 

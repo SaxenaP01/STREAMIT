@@ -48,6 +48,62 @@
 .sectionActionBtn:hover{
     border-color: #e50914;
 }
+.mlHeaderTitleWrap{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.mlPillBadge{
+    background: linear-gradient(135deg, rgba(92, 242, 194, 0.16), rgba(40, 83, 143, 0.45));
+    border: 1px solid rgba(92, 242, 194, 0.5);
+    color: #5cf2c2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.tasteProfileCard{
+    background: rgba(11, 34, 66, 0.8);
+    border: 1px solid #28538f;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 0 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.tasteProfileMeta{
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+}
+.tasteChipsRow{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.tasteChip{
+    background: #16335c;
+    border: 1px solid #28538f;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+.tasteChip strong{
+    color: #5cf2c2;
+    margin-left: 4px;
+}
+.tasteThemeChip{
+    background: rgba(229, 9, 20, 0.16);
+    border: 1px solid rgba(229, 9, 20, 0.45);
+    color: #ff9ba0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
 .slick-track {
     display: flex !important;
     gap: 30px;

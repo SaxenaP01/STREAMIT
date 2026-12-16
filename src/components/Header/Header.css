@@ -67,16 +67,19 @@
 }
 .header .searchBox{
     position: absolute;
-    bottom: -74px;
+    top: calc(100% + 14px);
     right: 0;
     border-radius: 5px;
     animation: slideUp 0.4s ;
     box-shadow: 1px 1px 10px rgb(4 21 45 / 32%);
 }
+.searchBox form{
+    position: relative;
+}
 .searchBox input[type='text']{
     height: 50px;
-    padding:0 20px;
-    width: 400px;
+    padding:0 110px 0 20px;
+    width: 420px;
     outline: 0;
     border-radius: 5px;
     border: 0;
@@ -207,6 +210,36 @@
 .recentTag:hover{
     border-color: #e50914;
 }
+.searchModeBar{
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    background-color: #0b2242;
+    border: 1px solid #28538f;
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+}
+.searchModePill{
+    flex: 1;
+    background-color: #16335c;
+    color: rgba(255, 255, 255, 0.78);
+    border: 1px solid #28538f;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.searchModePill.active{
+    background-color: #e50914;
+    border-color: #e50914;
+    color: #fff;
+}
+.vibePresetTag{
+    border-color: rgba(92, 242, 194, 0.45);
+    color: #c8fff0;
+}
 
 @keyframes slideUp {
     from{
@@ -235,7 +268,7 @@
     }
     .searchBox input[type='text']{
         height: 45px;
-        padding: 0 15px;
+        padding: 0 90px 0 15px;
         width: 300px;
         font-size: 14px;
     }
@@ -245,7 +278,7 @@
         font-size: 14px;
     }  
     .header .searchBox {
-        bottom: -59px;
+        top: calc(100% + 12px);
     }  
     .searchBlock svg {
         font-size: 18px;

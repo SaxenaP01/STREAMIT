@@ -28,6 +28,91 @@
     background-color: #e50914;
     border-color: #e50914;
 }
+.searchTab.vibeActive{
+    background: linear-gradient(135deg, #167a63, #1e4d8a);
+    border-color: #5cf2c2;
+    color: #fff;
+}
+.searchControlsGroup{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+.vibeSearchPanel{
+    background: rgba(11, 34, 66, 0.72);
+    border: 1px solid #28538f;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.vibeInlineForm{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.vibeInlineForm input{
+    flex: 1;
+    min-width: 240px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid #28538f;
+    background-color: #16335c;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+.vibeInlineForm button{
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: 0;
+    background-color: #e50914;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.vibePresetChips,
+.vibeUnderstanding{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.vibePresetBtn{
+    background: #16335c;
+    border: 1px solid rgba(92, 242, 194, 0.45);
+    color: #c8fff0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.vibePresetBtn:hover{
+    background: rgba(92, 242, 194, 0.16);
+}
+.vibeUnderstanding{
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+}
+.vibeTag{
+    background: rgba(92, 242, 194, 0.14);
+    border: 1px solid rgba(92, 242, 194, 0.45);
+    color: #5cf2c2;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.vibeTag.muted{
+    background: #16335c;
+    border-color: #28538f;
+    color: rgba(255, 255, 255, 0.8);
+}
 .searchList{
     padding-bottom: 30px;
 }

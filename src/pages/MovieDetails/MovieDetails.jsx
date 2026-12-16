@@ -11,6 +11,7 @@ import MovieCast from '../../components/MovieCast/MovieCast'
 import OfficialVideos from '../../components/OfficialVideos/OfficialVideos'
 import MediaGallery from '../../components/MediaExtras/MediaGallery'
 import MediaReviews from '../../components/MediaExtras/MediaReviews'
+import PosterAesthetic from '../../components/MediaExtras/PosterAesthetic'
 import SimilarMovies from '../../components/SliderBlock/SimilarMovies'
 import Recommendations from '../../components/SliderBlock/Recommendations'
 
@@ -26,6 +27,7 @@ const MovieDetails = () => {
   const [reviews, setReviews] = useState([])
   const [backdrops, setBackdrops] = useState([])
   const [omdbRatings, setOmdbRatings] = useState(null)
+  const [ambientColors, setAmbientColors] = useState(null)
 
   const [detailsLoading, setDetailsLoading] = useState(true)
   const [videosLoading, setVideosLoading] = useState(true)
@@ -44,6 +46,7 @@ const MovieDetails = () => {
     setReviews([])
     setBackdrops([])
     setOmdbRatings(null)
+    setAmbientColors(null)
 
     axios
       .get(getMediaUrl(params, id))
@@ -139,6 +142,7 @@ const MovieDetails = () => {
         omdbRatings={omdbRatings}
         mediaType={params}
         isLoading={detailsLoading}
+        ambientColors={ambientColors}
       />
       <WatchProviders providers={providers} />
       {params === 'tv' && movieDetails?.seasons && (
@@ -146,6 +150,11 @@ const MovieDetails = () => {
       )}
       <MovieCast castDetails={castDetails} isLoading={castLoading} />
       <OfficialVideos videos={officialVideos} isLoading={videosLoading} />
+      <PosterAesthetic
+        movieDetails={movieDetails}
+        mediaType={params}
+        onPaletteExtracted={setAmbientColors}
+      />
       <MediaGallery backdrops={backdrops} />
       <MediaReviews reviews={reviews} />
       <SimilarMovies id={id} params={params} />

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import axios from 'axios'
 import { SEARCH_URL } from '../../utils/config'
+import { VIBE_PRESETS } from '../../ml/vibeSearch'
 
 const RECENT_SEARCHES_KEY = 'streamit_recent_searches'
 
@@ -32,6 +33,7 @@ const SearchBox = ({ setSearchShow }) => {
   const navigate = useNavigate()
   const imgBaseUrl = useSelector((store) => store.home.url)
   const [query, setQuery] = useState('')
+  const [searchMode, setSearchMode] = useState('title')
   const [suggestions, setSuggestions] = useState([])
   const [recentSearches, setRecentSearches] = useState(readRecentSearches)
   const [isSearching, setIsSearching] = useState(false)
@@ -49,7 +51,7 @@ const SearchBox = ({ setSearchShow }) => {
 
   useEffect(() => {
     const trimmed = query.trim()
-    if (trimmed.length < 2) {
+    if (searchMode === 'vibe' || trimmed.length < 2) {
       setSuggestions([])
       setIsSearching(false)
       return
@@ -75,15 +77,16 @@ const SearchBox = ({ setSearchShow }) => {
       isMounted = false
       clearTimeout(timer)
     }
-  }, [query])
+  }, [query, searchMode])
 
-  const submitQuery = (term) => {
+  const submitQuery = (term, forcedMode = searchMode) => {
     const trimmed = term.trim()
     if (!trimmed) return
     saveRecentSearch(trimmed)
     setRecentSearches(readRecentSearches())
     setSearchShow(false)
-    navigate(`/search/${encodeURIComponent(trimmed)}`)
+    const suffix = forcedMode === 'vibe' ? '?mode=vibe' : ''
+    navigate(`/search/${encodeURIComponent(trimmed)}${suffix}`)
   }
 
   const handleSelectSuggestion = (item) => {
@@ -108,16 +111,55 @@ const SearchBox = ({ setSearchShow }) => {
         <input
           type='text'
           autoFocus
-          placeholder='Search Movies, TV Shows & People'
+          placeholder={
+            searchMode === 'vibe'
+              ? "Try: 'mind-bending sci-fi with a twist' or 'cozy 90s comedy'"
+              : 'Search Movies, TV Shows & People'
+          }
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <button className='submitBtn' type='submit'>
-          Search
+          {searchMode === 'vibe' ? 'Vibe AI' : 'Search'}
         </button>
       </form>
 
-      {query.trim().length >= 2 ? (
+      <div className='searchModeBar'>
+        <button
+          type='button'
+          className={searchMode === 'title' ? 'searchModePill active' : 'searchModePill'}
+          onClick={() => setSearchMode('title')}
+        >
+          Title Search
+        </button>
+        <button
+          type='button'
+          className={searchMode === 'vibe' ? 'searchModePill active' : 'searchModePill'}
+          onClick={() => setSearchMode('vibe')}
+        >
+          AI Vibe Search
+        </button>
+      </div>
+
+      {searchMode === 'vibe' ? (
+        <div className='searchSuggestions'>
+          <div className='suggestionHeader'>
+            <span>AI Mood Presets — click or type any vibe</span>
+          </div>
+          <div className='recentTags'>
+            {VIBE_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type='button'
+                className='recentTag vibePresetTag'
+                onClick={() => submitQuery(preset.query, 'vibe')}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : query.trim().length >= 2 ? (
         <div className='searchSuggestions'>
           {isSearching ? (
             <div className='suggestionStatus'>Searching...</div>

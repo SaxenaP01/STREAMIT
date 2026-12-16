@@ -1,6 +1,7 @@
 import HeroBanner from '../../components/HeroBanner/HeroBanner'
 import Trending from '../../components/SliderBlock/Trending'
 import RecentlyViewed from '../../components/SliderBlock/RecentlyViewed'
+import PickedForYou from '../../components/SliderBlock/PickedForYou'
 import FreeMoviesSlider from '../../components/SliderBlock/FreeMoviesSlider'
 import NetflixOriginals from '../../components/SliderBlock/NetflixOriginals'
 import TopRated from '../../components/SliderBlock/TopRated'
@@ -15,6 +16,7 @@ const Home = ({data}) => {
     <>
       <HeroBanner data={data}/>
       <RecentlyViewed/>
+      <PickedForYou/>
       <Trending/>
       <FreeMoviesSlider/>
       <NetflixOriginals/>
