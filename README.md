@@ -1,1 +1,1 @@
-Link : https://streamit-production.up.railway.app/movie
+Link : https://streamit-production.up.railway.app
